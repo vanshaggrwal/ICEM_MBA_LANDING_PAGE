@@ -13,11 +13,11 @@ import ApplyNowButton from './components/ApplyNowButton';
 
 function App() {
   return (
-    <Router>
+    <Router basename="/mba-2025">
       <div className="relative">
         <Navbar />
         <Routes>
-          <Route path="/icemmba" element={<PageWithDynamicTitle title="ICEM" />} />
+          <Route path="/" element={<PageWithDynamicTitle title="ICEM" />} />
         </Routes>
         <Footer />
         <ApplyNowButton />
