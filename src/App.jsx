@@ -1,4 +1,3 @@
-
 // import React from 'react';
 import PropTypes from 'prop-types';
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
@@ -9,6 +8,7 @@ import Icemmba from './pages/Computer';
 import Navbar from './pages/Navbar';
 import Footer from './pages/Footer';
 import ApplyNowButton from './components/ApplyNowButton';
+import ThankYou from './components/ThankYou';
 
 
 function App() {
@@ -18,6 +18,7 @@ function App() {
         <Navbar />
         <Routes>
           <Route path="/" element={<PageWithDynamicTitle title="ICEM" />} />
+          <Route path="/thank-you" element={<ThankYou />} />
         </Routes>
         <Footer />
         <ApplyNowButton />

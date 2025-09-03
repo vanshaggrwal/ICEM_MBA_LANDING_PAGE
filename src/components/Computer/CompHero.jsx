@@ -9,10 +9,9 @@ function CompHero() {
 
   const words = useMemo(
     () => [
-      "Business",
-      "Strategy",
-      "Finance",
-      "Marketing",
+      "Lead.",
+      "Innovate.",
+      "Succeed.",
     ],
     []
   );
@@ -43,7 +42,7 @@ function CompHero() {
 
   return (
     <div
-      className="font-baskervville-regular px-4 sm:px-8 md:px-16 relative pt-8  bg-cover bg-right md:bg-center bg-no-repeat text-white flex flex-col md:flex-row items-center md:items-start"
+      className="font-baskervville-regular  px-4 sm:px-8 md:px-16 relative pt-8 bg-cover bg-right md:bg-center bg-no-repeat text-white flex flex-col md:flex-row items-center md:items-start"
       style={{ backgroundImage: `url(${backgroundImage})` }}
     >
       {/* Black Overlay for text contrast */}
@@ -62,27 +61,26 @@ function CompHero() {
       {/* Left side content */}
       <div className="flex flex-col items-center md:items-start z-20 w-full md:w-1/2 text-center md:text-left">
         <h1 className="text-[40px] sm:text-[50px] md:text-[60px] text-[#ffffff] font-semibold leading-tight mb-6">
-          Creating Leaders in{" "}
+          With an  <span className="text-[#F37021] font-bold mech-hero-wrapper">MBA</span>{" "} at ICEM, you will learn to{" "}
           <span className="relative inline-block">
             {currentText}
             <span className="ml-1 animate-blink">|</span>
           </span>{" "}
-          with{" "}
-          <span className="text-[#F37021] font-bold mech-hero-wrapper">MBA</span>{" "}
-          at ICEM.
+          {" "}
+         
+      
         </h1>
         <p className="mt-4 text-lg sm:text-xl md:text-2xl">
           Accelerate your ambitions into leadership through experiential learning, specializations, and global exposure.
         </p>
       </div>
 
-      {/* Form container (Right side) - Updated with proper styling */}
+      {/* Form container (Right side) - Updated with increased height */}
       <div className="flex justify-center md:justify-end w-full md:w-1/2 z-30 mt-8 md:mt-0">
         <div 
-          className="p-6 max-w-md w-full shadow-md"
+          className="p-6 max-w-md w-full shadow-md min-h-[650px]"
           style={{
             backgroundColor: "rgba(0, 0, 0, 0.4)",
-   
           }}
         >
           <NPFWidget />
