@@ -13,7 +13,7 @@ import ThankYou from './components/ThankYou';
 
 function App() {
   return (
-    <Router basename="/mba-2025">
+    <Router>
       <div className="relative">
         <Navbar />
         <Routes>
