@@ -1,83 +1,131 @@
-import { useRef, useEffect, useState } from "react";
+import { useRef } from "react";
 import Slider from "react-slick";
-// Import images directly
+import { FaQuoteLeft, FaChevronLeft, FaChevronRight } from "react-icons/fa";
+
+// Images
 import SantanuBrahme from "../../assets/images/SantanuBrahme.png";
 import VidyaNair from "../../assets/images/VidyaNair.png";
 
-function Testimonials() {
+// Brochure
+import brochurePDF from "../../assets/images/bg-mba-icem.jpg";
+
+// Slick styles
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
+
+function CompTestimonials() {
+  const sliderRef = useRef(null);
+
   const testimonials = [
     {
-      name: "Santanu Brahme",
-      role: "Pre and post Sales Engineer",
-      company: "Hettich India Pvt. Ltd",
-      text: "ICEM has a wonderful group of faculties who have a great bonding with students and parents. Various good companies come to college for campus interview, placement is also good. College has very nice environment. Thanks ICEM for the great opportunity. There's a lot that I learned when I was working in the placement cell.",
-      placementCellRole:
-        "Role of placement cell in my campus selection: First of all, I must thank one of the most active & helpful groups of ICEM - Placement cell. Placement cell played vital role in our preparation for the interviews, GDs & soft skills development. Interviews are to be faced with full conﬁdence & that key to the success is taught through various activities held by placement cell in ICEM.",
-      image: SantanuBrahme, // Use imported image reference
+      name: "Vikrant Kulkarni",
+      company: "Nayara Energy Limited",
+      text: "I am grateful to Indira Global Business School for helping me unleash my worth in these 2 years. The curriculum and activities provided a strong professional platform.",
+      image: SantanuBrahme,
     },
     {
       name: "Vidya Nair",
-      role: "Analyst IT Audit",
       company: "KPMG",
-      text: "Role of placement cell in my campus selection: First of all, I must thank one of the most active & helpful groups of ICEM - Placement cell. Placement cell played vital role in our preparation for the interviews, GDs & soft skills development. Interviews are to be faced with full conﬁdence & that key to the success is taught through various activities held by placement cell in ICEM.",
-      image: VidyaNair, // Use imported image reference
+      text: "Placement cell played a vital role in our preparation for interviews, GDs & soft skills development. The confidence gained through ICEM activities helped me succeed.",
+      image: VidyaNair,
     },
   ];
 
   const settings = {
-    dots: true,
+    dots: false,
+    arrows: false,
     infinite: true,
-    speed: 500,
+    autoplay: true,
+    autoplaySpeed: 4000,
+    speed: 600,
     slidesToShow: 1,
     slidesToScroll: 1,
-    autoplay: true,
-    autoplaySpeed: 3000,
-    pauseOnHover: true,
+  };
+
+  const handleDownload = () => {
+    const link = document.createElement("a");
+    link.href = brochurePDF;
+    link.download = "ICEM_MBA_Brochure.jpg";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
   };
 
   return (
-    <div className=" px-4 sm:px-8 md:px-16 py-10 bg-[#FCFAEE] relative overflow-hidden">
-      <h2 className="text-3xl md:text-4xl font-semibold text-[#F37021] mb-8 text-center">
-        Student Testimonials
-      </h2>
+    /* 🔶 DARK ORANGE BACKGROUND (replacing dark green) */
+    <section className="bg-[#8a3d12] px-6 md:px-16 py-20 text-white">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        
+        {/* LEFT */}
+        <div>
+          <h2 className="text-3xl md:text-4xl font-semibold mb-8">
+            Student Testimonials
+          </h2>
 
-      <div className="bg-white/70 backdrop-blur-md shadow-xl shadow-orange-100 border border-[#ffd6b3] rounded-2xl">
-        <Slider {...settings}>
-          {testimonials.map((testimonial, index) => (
-            <div
-              key={index}
-              className="p-4 sm:p-6 flex flex-col md:flex-row items-start text-left"
-            >
-              <div className="flex-shrink-0 mb-4 md:mb-0 md:mr-6">
-                <img
-                  src={testimonial.image}
-                  alt={testimonial.name}
-                  className="w-20 h-20 sm:w-24 sm:h-24 md:w-32 md:h-32 rounded-full object-cover shadow-md"
-                />
-              </div>
+          {/* 🟧 LIGHT ORANGE TESTIMONIAL CARD */}
+          <div className="bg-[#f39a5a] rounded-2xl p-10 md:p-12 relative shadow-lg max-w-[780px]">
+            <FaQuoteLeft className="text-white/50 text-3xl mb-4" />
 
-              <div className="w-full">
-                <p className="text-base sm:text-lg font-semibold text-[#000000] mb-1">
-                  {testimonial.name}
-                </p>
-                <p className="text-sm sm:text-base text-gray-500 mb-3">
-                  {testimonial.role} at {testimonial.company}
-                </p>
-                <p className="text-sm sm:text-base text-gray-600 mb-3">
-                  {testimonial.text}
-                </p>
-                {testimonial.placementCellRole && (
-                  <p className="text-sm sm:text-base text-gray-600 italic">
-                    {testimonial.placementCellRole}
+            <Slider ref={sliderRef} {...settings}>
+              {testimonials.map((t, idx) => (
+                <div key={idx}>
+                  <p className="text-base md:text-lg mb-6 leading-relaxed text-white">
+                    “{t.text}”
                   </p>
-                )}
-              </div>
+
+                  <div className="flex items-center gap-4 mt-4">
+                    <img
+                      src={t.image}
+                      alt={t.name}
+                      className="w-12 h-12 rounded-full object-cover"
+                    />
+                    <div>
+                      <p className="font-semibold">{t.name}</p>
+                      <p className="text-sm text-white/90">{t.company}</p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </Slider>
+
+            {/* Slider Arrows */}
+            <div className="absolute right-6 bottom-6 flex gap-2">
+              <button
+                onClick={() => sliderRef.current?.slickPrev()}
+                className="w-8 h-8 rounded-full bg-white/30 hover:bg-white/40 flex items-center justify-center transition"
+              >
+                <FaChevronLeft />
+              </button>
+              <button
+                onClick={() => sliderRef.current?.slickNext()}
+                className="w-8 h-8 rounded-full bg-white/30 hover:bg-white/40 flex items-center justify-center transition"
+              >
+                <FaChevronRight />
+              </button>
             </div>
-          ))}
-        </Slider>
+          </div>
+        </div>
+
+        {/* RIGHT CTA */}
+        <div>
+          <h3 className="text-3xl font-semibold mb-4">
+            Ready to Lead?
+          </h3>
+          <p className="text-white/90 mb-6 max-w-sm">
+            Get the full programme details and curriculum insights.
+          </p>
+
+          {/* 🟩 GREEN BUTTON (replacing orange) */}
+          <button
+            onClick={handleDownload}
+            className="inline-flex items-center gap-2 bg-[#F37021] hover:bg-[#F37021] transition px-6 py-3 rounded-full font-semibold"
+          >
+            Download Brochure
+          </button>
+        </div>
       </div>
-    </div>
+    </section>
   );
 }
 
-export default Testimonials;
+export default CompTestimonials;

@@ -20,7 +20,7 @@ function Computer() {
       <MBACourses />
       <CompOfferings />
       <CompStudying />
-      <CompBrochure />
+     {/*<CompBrochure />*/} 
       <CompHighlights />
       <CompJoin />
       <CompCarrer />
